@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Read(//c/Users/amir0/.claude/projects/d--Dev-youtube-extention/memory/**)"
-    ]
-  }
-}
