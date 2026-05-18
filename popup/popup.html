@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo">▶</span>
+    <h1>YouTube Enhancer</h1>
+  </header>
+
+  <main id="sections">
+
+    <!-- AD BLOCKING -->
+    <details id="section-ads" open>
+      <summary>Ad Blocking</summary>
+      <div class="section-body">
+        <label class="row"><span>Block Ads</span><input type="checkbox" data-key="blockAds"></label>
+      </div>
+    </details>
+
+    <!-- PLAYBACK -->
+    <details id="section-playback">
+      <summary>Playback</summary>
+      <div class="section-body">
+        <label class="row"><span>Scroll Wheel Volume</span><input type="checkbox" data-key="scrollVolume"></label>
+        <label class="row"><span>Volume Booster</span><input type="checkbox" data-key="volumeBooster"></label>
+        <div class="sub-row" id="booster-level-row">
+          <span>Boost Level (1–10x)</span>
+          <input type="range" min="1" max="10" step="0.5" data-key="volumeBoostLevel" class="slider">
+          <span class="slider-val" id="val-volumeBoostLevel">2x</span>
+        </div>
+        <label class="row"><span>Custom Playback Speed</span><input type="checkbox" data-key="customSpeed"></label>
+        <label class="row"><span>Force Max Quality</span><input type="checkbox" data-key="forceMaxQuality"></label>
+        <label class="row"><span>Background Playback</span><input type="checkbox" data-key="backgroundPlayback"></label>
+      </div>
+    </details>
+
+    <!-- PLAYER LAYOUT -->
+    <details id="section-layout">
+      <summary>Player Layout</summary>
+      <div class="section-body">
+        <label class="row"><span>Wide Player</span><input type="checkbox" data-key="widePlayer"></label>
+        <label class="row"><span>Mini Player (on scroll)</span><input type="checkbox" data-key="miniPlayer"></label>
+        <label class="row"><span>Pop-out Player</span><input type="checkbox" data-key="popoutPlayer"></label>
+        <label class="row"><span>Cinema Mode</span><input type="checkbox" data-key="cinemaMode"></label>
+      </div>
+    </details>
+
+    <!-- DISLIKE COUNT -->
+    <details id="section-dislikes">
+      <summary>Dislike Count</summary>
+      <div class="section-body">
+        <label class="row"><span>Show Dislikes</span><input type="checkbox" data-key="showDislikes"></label>
+        <label class="row"><span>Show Ratio Bar</span><input type="checkbox" data-key="showRatioBar"></label>
+        <p class="note">Counts are estimates via Return YouTube Dislike API (~).</p>
+      </div>
+    </details>
+
+    <!-- UI CLEANUP -->
+    <details id="section-cleanup">
+      <summary>UI Cleanup</summary>
+      <div class="section-body">
+        <label class="row"><span>Hide Shorts</span><input type="checkbox" data-key="hideShorts"></label>
+        <label class="row"><span>Hide News</span><input type="checkbox" data-key="hideNews"></label>
+        <label class="row"><span>Hide End Screens</span><input type="checkbox" data-key="hideEndScreens"></label>
+        <label class="row"><span>Hide Info Cards</span><input type="checkbox" data-key="hideInfoCards"></label>
+        <label class="row"><span>Hide Recommendations</span><input type="checkbox" data-key="hideRecommendations"></label>
+        <label class="row"><span>Hide Comments</span><input type="checkbox" data-key="hideComments"></label>
+        <label class="row"><span>Hide Live Chat</span><input type="checkbox" data-key="hideChat"></label>
+        <label class="row"><span>Remove Upsell Popups</span><input type="checkbox" data-key="removeUpsellPopups"></label>
+      </div>
+    </details>
+
+    <!-- SPONSORBLOCK -->
+    <details id="section-sponsor">
+      <summary>SponsorBlock</summary>
+      <div class="section-body">
+        <label class="row"><span>Enabled</span><input type="checkbox" data-key="sponsorBlock"></label>
+        <div id="sb-categories" class="sub-section">
+          <p class="sub-label">Skip categories:</p>
+          <label class="row"><span>Sponsor</span><input type="checkbox" data-key="sponsorBlockCategories.sponsor"></label>
+          <label class="row"><span>Self-Promo</span><input type="checkbox" data-key="sponsorBlockCategories.selfPromo"></label>
+          <label class="row"><span>Interaction Reminder</span><input type="checkbox" data-key="sponsorBlockCategories.interaction"></label>
+          <label class="row"><span>Intro</span><input type="checkbox" data-key="sponsorBlockCategories.intro"></label>
+          <label class="row"><span>Outro</span><input type="checkbox" data-key="sponsorBlockCategories.outro"></label>
+          <label class="row"><span>Preview/Recap</span><input type="checkbox" data-key="sponsorBlockCategories.preview"></label>
+          <label class="row"><span>Music Off-topic</span><input type="checkbox" data-key="sponsorBlockCategories.musicOfftopic"></label>
+          <label class="row"><span>Filler</span><input type="checkbox" data-key="sponsorBlockCategories.filler"></label>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPEARANCE -->
+    <details id="section-appearance">
+      <summary>Appearance</summary>
+      <div class="section-body">
+        <label class="row"><span>Force Dark Theme</span><input type="checkbox" data-key="darkTheme"></label>
+        <label class="row"><span>Blue Light Filter</span><input type="checkbox" data-key="blueLight"></label>
+        <div class="sub-row" id="bluelight-warmth-row">
+          <span>Warmth</span>
+          <input type="range" min="5" max="60" step="1" data-key="blueLightWarmth" class="slider">
+          <span class="slider-val" id="val-blueLightWarmth">30%</span>
+        </div>
+        <label class="row"><span>Custom Brightness</span><input type="checkbox" data-key="customBrightness"></label>
+        <div class="sub-row" id="brightness-row">
+          <span>Brightness</span>
+          <input type="range" min="50" max="150" step="1" data-key="brightnessValue" class="slider">
+          <span class="slider-val" id="val-brightnessValue">100%</span>
+        </div>
+        <label class="row"><span>Custom Contrast</span><input type="checkbox" data-key="customContrast"></label>
+        <div class="sub-row" id="contrast-row">
+          <span>Contrast</span>
+          <input type="range" min="50" max="150" step="1" data-key="contrastValue" class="slider">
+          <span class="slider-val" id="val-contrastValue">100%</span>
+        </div>
+        <label class="row"><span>Custom Saturation</span><input type="checkbox" data-key="customSaturation"></label>
+        <div class="sub-row" id="saturation-row">
+          <span>Saturation</span>
+          <input type="range" min="0" max="200" step="1" data-key="saturationValue" class="slider">
+          <span class="slider-val" id="val-saturationValue">100%</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- CONTENT -->
+    <details id="section-content">
+      <summary>Content</summary>
+      <div class="section-body">
+        <label class="row"><span>Auto-Expand Description</span><input type="checkbox" data-key="autoExpandDescription"></label>
+        <label class="row"><span>Auto-Show Transcript</span><input type="checkbox" data-key="autoShowTranscript"></label>
+        <label class="row"><span>Auto-Show Chapters</span><input type="checkbox" data-key="autoShowChapters"></label>
+      </div>
+    </details>
+
+    <!-- UTILITY -->
+    <details id="section-utility">
+      <summary>Utility</summary>
+      <div class="section-body">
+        <label class="row"><span>Screenshot Button</span><input type="checkbox" data-key="screenshotButton"></label>
+        <label class="row"><span>Custom Keyboard Shortcuts</span><input type="checkbox" data-key="customKeyboardShortcuts"></label>
+        <label class="row"><span>Timestamp Bookmarks (B key)</span><input type="checkbox" data-key="timestampBookmarks"></label>
+        <label class="row"><span>Reverse Playlist</span><input type="checkbox" data-key="reversePlaylist"></label>
+      </div>
+    </details>
+
+    <!-- PER-CHANNEL SETTINGS -->
+    <details id="section-perchannel">
+      <summary>Per-Channel Settings</summary>
+      <div class="section-body">
+        <label class="row"><span>Enable Per-Channel Prefs</span><input type="checkbox" data-key="perChannelSettings"></label>
+        <p class="note">Saves speed, volume &amp; cinema mode per channel.</p>
+      </div>
+    </details>
+
+  </main>
+
+  <footer>
+    <button id="reset-btn">Reset to Defaults</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
